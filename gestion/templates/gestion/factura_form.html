@@ -1,0 +1,32 @@
+{% extends 'gestion/base.html' %}
+
+{% block content %}
+<h2>{{ titulo }}</h2>
+<form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+        <ul class="errores">
+            {% for err in form.non_field_errors %}<li>{{ err }}</li>{% endfor %}
+        </ul>
+    {% endif %}
+    <div class="tabla-wrapper">
+    <table>
+        {% for field in form %}
+        <tr>
+            <th>{{ field.label_tag }}</th>
+            <td>
+                {{ field }}
+                {% if field.errors %}
+                    <ul class="errores">{% for err in field.errors %}<li>{{ err }}</li>{% endfor %}</ul>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    </div>
+    <div class="form-acciones">
+        <button type="submit" class="btn btn-primario">Guardar</button>
+        <a href="{% url 'factura_lista' %}" class="btn btn-secundario">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

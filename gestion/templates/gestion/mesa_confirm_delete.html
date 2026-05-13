@@ -1,0 +1,13 @@
+{% extends 'gestion/base.html' %}
+
+{% block content %}
+<h2>Eliminar mesa</h2>
+<p class="mb-16">¿Confirma que desea eliminar la <strong>Mesa {{ mesa.numero_mesa }}</strong>?</p>
+<form method="post">
+    {% csrf_token %}
+    <div class="form-acciones">
+        <button type="submit" class="btn btn-peligro">Sí, eliminar</button>
+        <a href="{% url 'mesa_lista' %}" class="btn btn-secundario">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

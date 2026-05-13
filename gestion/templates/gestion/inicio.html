@@ -3,34 +3,47 @@
 {% block content %}
 <h2>Panel principal</h2>
 
+<div class="cards-grid">
 <div class="card">
     <h3>Clientes</h3>
-    <p>{{ total_clientes }}</p>
+    <span class="card-numero">{{ total_clientes }}</span>
+    <span class="card-label">registrados</span>
+    <p class="mt-16"><a href="{% url 'cliente_lista' %}" class="btn btn-primario btn-sm">Gestionar</a></p>
 </div>
 
 <div class="card">
     <h3>Empleados</h3>
-    <p>{{ total_empleados }}</p>
+    <span class="card-numero">{{ total_empleados }}</span>
+    <span class="card-label">registrados</span>
+    <p class="mt-16"><a href="{% url 'empleado_lista' %}" class="btn btn-primario btn-sm">Gestionar</a></p>
 </div>
 
 <div class="card">
     <h3>Mesas</h3>
-    <p>{{ total_mesas }}</p>
+    <span class="card-numero">{{ total_mesas }}</span>
+    <span class="card-label">registradas</span>
+    <p class="mt-16"><a href="{% url 'mesa_lista' %}" class="btn btn-primario btn-sm">Gestionar</a></p>
 </div>
 
 <div class="card">
     <h3>Platos</h3>
-    <p>{{ total_platos }}</p>
-    <p><a href="{% url 'plato_lista' %}">Gestionar platos</a></p>
+    <span class="card-numero">{{ total_platos }}</span>
+    <span class="card-label">en carta</span>
+    <p class="mt-16"><a href="{% url 'plato_lista' %}" class="btn btn-primario btn-sm">Gestionar</a></p>
 </div>
 
 <div class="card">
     <h3>Órdenes</h3>
-    <p>{{ total_ordenes }}</p>
+    <span class="card-numero">{{ total_ordenes }}</span>
+    <span class="card-label">totales</span>
+    <p class="mt-16"><a href="{% url 'orden_lista' %}" class="btn btn-primario btn-sm">Gestionar</a></p>
 </div>
 
 <div class="card">
     <h3>Facturas</h3>
-    <p>{{ total_facturas }}</p>
+    <span class="card-numero">{{ total_facturas }}</span>
+    <span class="card-label">emitidas</span>
+    <p class="mt-16"><a href="{% url 'factura_lista' %}" class="btn btn-primario btn-sm">Gestionar</a></p>
+</div>
 </div>
 {% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'gestion/base.html' %}
+
+{% block content %}
+<h2>Eliminar cliente</h2>
+<p class="mb-16">¿Confirma que desea eliminar al cliente <strong>{{ cliente.nombre }}</strong>?</p>
+<form method="post">
+    {% csrf_token %}
+    <div class="form-acciones">
+        <button type="submit" class="btn btn-peligro">Sí, eliminar</button>
+        <a href="{% url 'cliente_lista' %}" class="btn btn-secundario">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

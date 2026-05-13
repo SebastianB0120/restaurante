@@ -1,0 +1,49 @@
+{% extends 'gestion/base.html' %}
+
+{% block content %}
+<h2>Facturas</h2>
+
+<div class="barra-acciones">
+    <a href="{% url 'factura_crear' %}" class="btn btn-primario">+ Crear factura</a>
+</div>
+
+<div class="tabla-wrapper">
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Orden</th>
+            <th>Fecha</th>
+            <th>Subtotal</th>
+            <th>Impuesto</th>
+            <th>Total</th>
+            <th>Método de pago</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for factura in facturas %}
+        <tr>
+            <td>{{ factura.id }}</td>
+            <td>{{ factura.orden.id }}</td>
+            <td>{{ factura.fecha_factura }}</td>
+            <td>{{ factura.subtotal }}</td>
+            <td>{{ factura.impuesto }}</td>
+            <td>{{ factura.total_factura }}</td>
+            <td>{{ factura.metodo_pago }}</td>
+            <td>
+                <div class="acciones-tabla">
+                    <a href="{% url 'factura_editar' factura.pk %}" class="btn btn-secundario btn-sm">Editar</a>
+                    <a href="{% url 'factura_eliminar' factura.pk %}" class="btn btn-peligro btn-sm">Eliminar</a>
+                </div>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8">No hay facturas registradas.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}
