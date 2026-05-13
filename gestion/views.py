@@ -1,7 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 
-# Create your views here.
 from .models import Cliente, Empleado, Mesa, Plato, Orden, Factura
+from .forms import PlatoForm
 
 def inicio (request):
     context = {
@@ -26,9 +26,40 @@ def mesas(request):
     mesas = Mesa.objects.all()
     return render(request, 'gestion/mesas.html', {'mesas': mesas})
 
-def platos(request):
+def plato_lista(request):
     platos = Plato.objects.all()
-    return render(request, 'gestion/platos.html', {'platos': platos})
+    return render(request, 'gestion/plato_lista.html', {'platos': platos})
+
+
+def plato_crear(request):
+    if request.method == 'POST':
+        form = PlatoForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('plato_lista')
+    else:
+        form = PlatoForm()
+    return render(request, 'gestion/plato_form.html', {'form': form, 'titulo': 'Crear plato'})
+
+
+def plato_editar(request, pk):
+    plato = get_object_or_404(Plato, pk=pk)
+    if request.method == 'POST':
+        form = PlatoForm(request.POST, instance=plato)
+        if form.is_valid():
+            form.save()
+            return redirect('plato_lista')
+    else:
+        form = PlatoForm(instance=plato)
+    return render(request, 'gestion/plato_form.html', {'form': form, 'titulo': 'Editar plato', 'plato': plato})
+
+
+def plato_eliminar(request, pk):
+    plato = get_object_or_404(Plato, pk=pk)
+    if request.method == 'POST':
+        plato.delete()
+        return redirect('plato_lista')
+    return render(request, 'gestion/plato_confirm_delete.html', {'plato': plato})
 
 def ordenes(request):
     ordenes = Orden.objects.all()

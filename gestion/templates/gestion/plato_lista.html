@@ -1,0 +1,47 @@
+{% extends 'gestion/base.html' %}
+
+{% block content %}
+<h2>Platos</h2>
+
+<div class="barra-acciones">
+    <a href="{% url 'plato_crear' %}" class="btn btn-primario">+ Crear plato</a>
+</div>
+
+<div class="tabla-wrapper">
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Categoría</th>
+            <th>Disponible</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for plato in platos %}
+        <tr>
+            <td>{{ plato.id }}</td>
+            <td>{{ plato.nombre_plato }}</td>
+            <td>{{ plato.descripcion|default:"—" }}</td>
+            <td>{{ plato.precio }}</td>
+            <td>{{ plato.categoria|default:"—" }}</td>
+            <td>{% if plato.disponible %}Sí{% else %}No{% endif %}</td>
+            <td>
+                <div class="acciones-tabla">
+                    <a href="{% url 'plato_editar' plato.pk %}" class="btn btn-secundario btn-sm">Editar</a>
+                    <a href="{% url 'plato_eliminar' plato.pk %}" class="btn btn-peligro btn-sm">Eliminar</a>
+                </div>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="7">No hay platos registrados.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}
